@@ -324,13 +324,23 @@ footer a{color:#C5CDD8}
 @media (max-width:640px){.hero h1{font-size:31px}.hv{padding-bottom:36px}.hv .ph{right:-4px}}
 .sh h2 .nm,.sh h2 em{font-style:normal;font-family:var(--num);color:var(--pink)}
 /* manga */
-.mg{display:grid;grid-template-columns:1fr 1.7fr;gap:48px;align-items:center}
-.mg .sh{margin-bottom:0}
-.mg .sh .btn{margin-top:28px}
-.pages{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.pages a{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:transform .15s}
-.pages a:hover{transform:translateY(-3px)}
-@media (max-width:860px){.mg{grid-template-columns:1fr;gap:28px}.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px 6px}.pages a{flex:0 0 58%;scroll-snap-align:start}.mg .sh .btn{width:100%}}
+.sh.mh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.sh.mh .btn{flex:none}
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(32px,calc((100vw - var(--w))/2 + 32px)) 12px;scroll-padding-left:max(32px,calc((100vw - var(--w))/2 + 32px));scrollbar-width:thin}
+.strip .pg{flex:0 0 280px;scroll-snap-align:start;text-decoration:none;color:inherit}
+.strip .pg img{border-radius:6px;border:1px solid var(--line);background:#fff;transition:transform .15s}
+.strip .pg:hover img{transform:translateY(-3px)}
+.strip .cap{display:block;margin-top:14px}
+.strip .cap i{font-style:normal;font-family:var(--num);font-weight:600;font-size:13px;color:var(--mute);letter-spacing:.08em}
+.strip .cap b{display:block;font-size:16px;margin-top:2px}
+.strip .cap small{display:block;font-size:13px;color:var(--ink2);line-height:1.7;margin-top:4px}
+.strip .pg:nth-child(n+5) .cap i{color:var(--pink)}
+@media (max-width:860px){.sh.mh{flex-direction:column;align-items:stretch}.sh.mh .btn{width:100%}.strip{gap:12px;padding:0 16px 8px;scroll-padding-left:16px}.strip .pg{flex-basis:74%}}
+.mflow{list-style:none;display:flex;flex-wrap:wrap;gap:8px 0;margin:-24px 0 32px}
+.mflow li{display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--ink2)}
+.mflow li+li::before{content:"";width:18px;height:1.5px;background:var(--line);margin:0 8px}
+.mflow li.ok{color:var(--pink)}
+@media (max-width:860px){.mflow{margin:-8px 0 24px}.mflow li{font-size:12px}.mflow li+li::before{width:10px;margin:0 5px}}
 /* vs table */
 .vs{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .vs .r{display:grid;grid-template-columns:150px 1fr 1fr 1.25fr}
@@ -444,20 +454,24 @@ footer a{color:#C5CDD8}
 
 <section class="sec soft" id="manga">
   <div class="wrap">
-    <div class="mg">
-      <div class="sh">
+    <div class="sh mh">
+      <div>
         <p class="en">MANGA</p>
-        <h2>漫画でわかる、<br>SOLEON の入り方</h2>
-        <p>ある工場の事務所に、SOLEON が入っていく話。全11ページ、3分で読めます。</p>
-        <a class="btn o" href="../manga/">漫画を読む</a>
+        <h2>漫画でわかる、SOLEON の入り方</h2>
+        <p>ある工場の事務所に、SOLEON が入っていく話。困っている朝から、紙の山がなくなる朝まで。</p>
       </div>
-      <div class="pages">
-        <a href="../manga/"><img src="../manga/img/01-720.webp" width="720" height="1273" loading="lazy" alt="1ページ目。FAXの注文書を Excel に打ち直す朝。夕方、紙の山は朝と同じ高さ"></a>
-        <a href="../manga/"><img src="../manga/img/02-720.webp" width="720" height="1273" loading="lazy" alt="2ページ目。社長「うちのやり方に合うものなんて、ないよな」"></a>
-        <a href="../manga/"><img src="../manga/img/06-720.webp" width="720" height="1273" loading="lazy" alt="6ページ目。現場はタブレットに数を入れ、社長は壁のモニタで全部を見る"></a>
-        <a href="../manga/"><img src="../manga/img/11-720.webp" width="720" height="1273" loading="lazy" alt="11ページ目。紙の山がなくなった朝。定時に「もう終わった」"></a>
-      </div>
+      <a class="btn o" href="../manga/">全11ページを読む</a>
     </div>
+    <ol class="mflow" aria-label="話の流れ"><li>困っている</li><li>合うものがない</li><li>まず見せてもらう</li><li>紙に書いてある</li><li class="ok">画面になった</li><li class="ok">その日に直す</li><li class="ok">紙の山がなくなった</li></ol>
+  </div>
+  <div class="strip" aria-label="漫画のページ。横に送って読めます">
+        <a class="pg" href="../manga/"><img src="../manga/img/01-720.webp" width="720" height="1273" loading="lazy" alt="1ページ目。FAXの注文書を Excel に打ち直す朝。夕方、紙の山は朝と同じ高さ"><span class="cap"><i>01</i><b>困っている</b><small>FAXの注文を Excel に打ち直す毎日。夕方、紙の山は朝と同じ高さ。</small></span></a>
+        <a class="pg" href="../manga/"><img src="../manga/img/02-720.webp" width="720" height="1273" loading="lazy" alt="2ページ目。社長「うちのやり方に合うものなんて、ないよな」"><span class="cap"><i>02</i><b>合うものがない</b><small>「うちのやり方に合うものなんて、ないよな」</small></span></a>
+        <a class="pg" href="../manga/"><img src="../manga/img/03-720.webp" width="720" height="1273" loading="lazy" alt="3ページ目。SOLEONの森田「まだ、何も入れません。いつもの仕事を、横で見せてください」"><span class="cap"><i>03</i><b>まず、見せてもらう</b><small>「何を入れたら？」「まだ、何も入れません。いつもの仕事を見せてください」</small></span></a>
+        <a class="pg" href="../manga/"><img src="../manga/img/04-720.webp" width="720" height="1273" loading="lazy" alt="4ページ目。引き出しから似た表が次々に出てくる。困っていることは、紙の上に全部書いてあった"><span class="cap"><i>04</i><b>困りごとは紙に書いてある</b><small>引き出しから、みんなが自分用に作った表が次々に出てくる。</small></span></a>
+        <a class="pg" href="../manga/"><img src="../manga/img/06-720.webp" width="720" height="1273" loading="lazy" alt="6ページ目。現場はタブレットに数を入れ、社長は壁のモニタで全部を見る。電話が鳴らない"><span class="cap"><i>05</i><b>画面になった</b><small>現場はタブレットに数を入れるだけ。社長は壁のモニタで全部が見える。</small></span></a>
+        <a class="pg" href="../manga/"><img src="../manga/img/07-720.webp" width="720" height="1273" loading="lazy" alt="7ページ目。「字が、小さい」。その日の夕方には字が大きくなっていた"><span class="cap"><i>06</i><b>その日のうちに直す</b><small>「字が、小さい」。その日の夕方には、字が大きくなっていた。</small></span></a>
+        <a class="pg" href="../manga/"><img src="../manga/img/11-720.webp" width="720" height="1273" loading="lazy" alt="11ページ目。紙の山がなくなった朝。定時に「もう終わった」。社長「次は、ここも画面にしたい」"><span class="cap"><i>07</i><b>紙の山がなくなった</b><small>定時に「…もう終わった」。社長「次は、ここも画面にしたい」</small></span></a>
   </div>
 </section>
 
