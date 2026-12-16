@@ -412,6 +412,39 @@ footer a{color:#C5CDD8}
 .more li{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink2)}
 .more li.add{background:var(--pink);color:#fff;font-weight:600}
 @media (max-width:860px){.big8{grid-template-columns:repeat(4,1fr);gap:8px}.big8 li{padding:12px 2px;font-size:11px;gap:6px}.big8 svg{width:42px;height:42px;padding:9px}.more{padding:14px 16px}}
+/* mobile polish */
+.sh h2 .nw{display:inline-block}
+.nums .nw,.idno .nw,.hero .eb .nw,.hojo .nw{display:inline-block}
+@media (max-width:640px){
+.sec{padding:56px 0}.sh{margin-bottom:28px}.sh h2{font-size:23px;line-height:1.5}.sh p{font-size:15px;margin-top:12px}
+.hero .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero .acts .btn{width:100%;padding:0 12px}
+.promise div{padding:16px 14px}.promise b{font-size:15px}.promise span{font-size:12.5px}
+.mflow{display:none}
+.strip .cap{margin-top:10px}
+.vs .h{display:none}
+.vs .r{grid-template-columns:1fr 1fr}
+.vs .r .k{grid-column:1/-1;order:0;padding:10px 14px;font-size:13px}
+.vs .r .us{grid-column:1/-1;order:1;padding:12px 14px;font-size:14px}
+.vs .r>span:nth-child(2),.vs .r>span:nth-child(3){order:2;padding:10px 14px;font-size:13px;color:var(--ink2)}
+.vs .r>span:nth-child(3){border-left:1px solid var(--line)}
+.vs .r>span:nth-child(2)::before,.vs .r>span:nth-child(3)::before,.vs .r .us::before{display:block;font-size:11px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.vs .r>span:nth-child(2)::before{content:"パッケージ"}
+.vs .r>span:nth-child(3)::before{content:"一から開発"}
+.vs .r .us::before{content:"SOLEON WORKS";color:var(--pink)}
+.vs .r+.r{border-top:1px solid var(--line)}
+.hj{padding:20px 16px}
+.nums div{padding:0 8px}.nums div:first-child{padding-left:0}.nums dt{font-size:12px}.nums dd small{font-size:11px;line-height:1.6}
+.hflow li,.steps li{padding:18px 18px}
+.steps h3,.hflow b{font-size:16px;margin-top:4px}.steps p,.hflow span{font-size:13px;margin-top:6px}
+.idno>div{padding:14px 12px 14px 0}.idno>div+div{padding-left:12px}.idno b{font-size:15px}.idno small{font-size:12px}
+.big8 li{font-size:12px}
+.hero .eb{font-size:12.5px}.hv .ph{right:0}.idno .nw{display:block}
+.hero{padding-bottom:56px}
+p,.lead,small,.cap small,.faq summary{text-wrap:pretty;word-break:auto-phrase}
+.hj .bar{height:104px}.nums dd small{font-size:12px}.idno small{font-size:12.5px}
+.faq summary{grid-template-columns:24px 1fr 16px;gap:10px}.faq .a{grid-template-columns:24px 1fr;gap:10px;font-size:14px}
+.co dl div{grid-template-columns:88px 1fr;font-size:14px;padding:16px 0}
+}
 </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-055V7YHC94"></script>
   <script>
@@ -426,7 +459,7 @@ footer a{color:#C5CDD8}
 <a class="hojo" href="#contact">
   <div class="wrap">
     <span class="tg">IT導入補助金</span>
-    <p><b>SOLEON WORKS は、IT導入補助金（デジタル化・AI導入補助金2026）の対象ツールです。</b><span>導入費用の <em>1/2</em>（条件により <em>2/3</em>）を補助</span></p>
+    <p><b>SOLEON WORKS は、IT導入補助金<span class="nw">（デジタル化・AI導入補助金2026）</span>の対象ツールです。</b><span>導入費用の <em>1/2</em>（条件により <em>2/3</em>）を補助</span></p>
     <span class="go">ご相談はこちら</span>
   </div>
 </a>
@@ -446,7 +479,7 @@ footer a{color:#C5CDD8}
   <div class="wrap">
     <div class="g">
       <div>
-        <span class="eb">SOLEON が自社で開発する、製造業のための業務システム</span>
+        <span class="eb"><span class="nw">SOLEON が自社で開発する、</span><span class="nw">製造業のための業務システム</span></span>
         <h1><em>十人十色</em>の、<br>業務システム。</h1>
         <p class="lead">同じ工場でも、事務は注文、現場は今日の段取り、社長は全体を見たい。業務システム「SOLEON WORKS」は、パッケージのように全員に同じ画面を渡しません。現場の一人ひとりにお話を伺い、その方の仕事に合わせて開発します。</p>
         <div class="acts">
@@ -474,7 +507,7 @@ footer a{color:#C5CDD8}
     <div class="sh mh">
       <div>
         <p class="en">MANGA</p>
-        <h2>漫画でわかる、SOLEON の入り方</h2>
+        <h2><span class="nw">漫画でわかる、</span><span class="nw">SOLEON の入り方</span></h2>
         <p>ある工場の事務所に、SOLEON が入っていく話。困っている朝から、紙の山がなくなる朝まで。</p>
       </div>
       <a class="btn o" href="../manga/">全11ページを読む</a>
@@ -496,7 +529,7 @@ footer a{color:#C5CDD8}
   <div class="wrap">
     <div class="sh">
       <p class="en">DIFFERENCE</p>
-      <h2>パッケージとも、一からの開発とも違います</h2>
+      <h2><span class="nw">パッケージとも、</span><span class="nw">一からの開発とも</span><span class="nw">違います</span></h2>
       <p>決まった画面に仕事を合わせるのでも、何か月もかけて一から作るのでもありません。できあがっている仕組みを、御社の現場に合わせます。</p>
     </div>
     <div class="vs" role="table" aria-label="パッケージ・一からの開発・SOLEON WORKS の違い">
@@ -513,7 +546,7 @@ footer a{color:#C5CDD8}
   <div class="wrap">
     <div class="sh">
       <p class="en">WORKS</p>
-      <h2>SOLEON WORKS でできること</h2>
+      <h2><span class="nw">SOLEON WORKS で</span><span class="nw">できること</span></h2>
       <p>樹脂部品の工場をはじめ、いくつもの工場の事務所と現場で毎日使われています。（画面はすべてテストデータです）</p>
     </div>
     <div class="wk">
@@ -534,15 +567,15 @@ footer a{color:#C5CDD8}
   <div class="wrap">
     <div class="sh">
       <p class="en">SUBSIDY</p>
-      <h2>IT導入補助金で、導入費用の <em class="nm">1/2</em> を補助</h2>
+      <h2><span class="nw">IT導入補助金で、</span><span class="nw">導入費用の <em class="nm">1/2</em> を補助</span></h2>
       <p>SOLEON は「デジタル化・AI導入補助金2026」（旧：IT導入補助金）の登録事業者です。SOLEON WORKS は対象ツールとして登録されています。申請の書類づくりも、SOLEON が一緒に進めます。</p>
     </div>
     <div class="hj">
       <div class="bar" aria-hidden="true"><div class="full"><span>導入費用</span></div><div class="half"><span>自己負担 1/2</span><span class="sb">補助 1/2</span></div></div>
       <dl class="nums">
         <div><dt>補助率</dt><dd><b>1/2</b><small>条件により 2/3</small></dd></div>
-        <div><dt>補助の上限</dt><dd><b>450<i>万円</i></b><small>通常枠・4つの業務以上</small></dd></div>
-        <div><dt>クラウド利用料</dt><dd><b>2<i>年分</i></b><small>最大2年分まで補助の対象</small></dd></div>
+        <div><dt>補助の上限</dt><dd><b>450<i>万円</i></b><small><span class="nw">4つの業務以上</span><span class="nw">（通常枠）</span></small></dd></div>
+        <div><dt>クラウド利用料</dt><dd><b>2<i>年分</i></b><small><span class="nw">最大2年分まで</span><span class="nw">補助の対象</span></small></dd></div>
       </dl>
     </div>
     <ol class="hflow">
@@ -552,8 +585,8 @@ footer a{color:#C5CDD8}
       <li><b>報告と補助金の入金</b><span>使い始めたあとの報告も、一緒に進めます</span></li>
     </ol>
     <div class="idno">
-      <div><span>IT導入支援事業者</span><b>株式会社SOLEON</b><small>事業者番号 ITP07-0007048</small></div>
-      <div><span>ITツール</span><b>SOLEON WORKS</b><small>ITツール番号 DL07-0051086</small></div>
+      <div><span>IT導入支援事業者</span><b>株式会社SOLEON</b><small>事業者番号 <span class="nw">ITP07-0007048</span></small></div>
+      <div><span>ITツール</span><b>SOLEON WORKS</b><small>ITツール番号 <span class="nw">DL07-0051086</span></small></div>
       <p>2026年度の申請は 2027年1月7日 17時まで。来年度の公募も、始まりしだいご案内します。補助率・上限は会社の規模や申請の枠で変わります。</p>
     </div>
   </div>
@@ -577,7 +610,7 @@ footer a{color:#C5CDD8}
 
 <section class="sec" id="faq">
   <div class="wrap">
-    <div class="sh c">
+    <div class="sh">
       <p class="en">FAQ</p>
       <h2>よくあるご質問</h2>
     </div>
