@@ -312,6 +312,18 @@ footer a{color:#C5CDD8}
 .wk figcaption b{display:block;font-size:16px}
 .wk figcaption span{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
 @media (max-width:860px){.wk{grid-template-columns:1fr}}
+/* subsidy band */
+.hojo{display:block;background:var(--navy);color:#fff;text-decoration:none}
+.hojo .wrap{display:flex;align-items:center;gap:14px;min-height:48px;padding-top:8px;padding-bottom:8px;font-size:14px;line-height:1.6}
+.hojo .tg{flex:none;font-size:12px;font-weight:600;background:var(--pink);color:#fff;border-radius:4px;padding:2px 10px}
+.hojo p{flex:1;min-width:0}
+.hojo p b{font-weight:600}
+.hojo p span{color:#C5CDD8;margin-left:12px}
+.hojo p span em{font-style:normal;font-family:var(--num);font-weight:600;color:#fff;font-size:16px}
+.hojo .go{flex:none;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#F07AB8}
+.hojo .go::after{content:"";width:6px;height:6px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.hojo:hover .go{color:#fff}
+@media (max-width:860px){.hojo .wrap{flex-wrap:wrap;gap:6px 10px;font-size:13px}.hojo p{flex-basis:100%;order:2}.hojo p span{display:block;margin-left:0}.hojo .go{margin-left:auto}}
 </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-055V7YHC94"></script>
   <script>
@@ -322,6 +334,14 @@ footer a{color:#C5CDD8}
   </script>
 </head>
 <body>
+
+<a class="hojo" href="#contact">
+  <div class="wrap">
+    <span class="tg">IT導入補助金</span>
+    <p><b>SOLEON WORKS は、IT導入補助金（デジタル化・AI導入補助金2026）の対象ツールです。</b><span>導入費用の <em>1/2</em>（条件により <em>2/3</em>）を補助</span></p>
+    <span class="go">ご相談はこちら</span>
+  </div>
+</a>
 
 <header class="top">
   <div class="wrap">
@@ -436,6 +456,7 @@ footer a{color:#C5CDD8}
       <details><summary>いまの Excel や紙は、どうなりますか？</summary><div class="a"><p>いまの Excel の中身を取り込んで始められます。入れたものは、いつでも Excel で開ける形で取り出せます。</p></div></details>
       <details><summary>あとから直したくなったら？</summary><div class="a"><p>使いながら直していくのが前提です。「ここを変えたい」「これも画面にしたい」を、その都度お伝えください。</p></div></details>
       <details><summary>小さな会社や、製造業以外でも頼めますか？</summary><div class="a"><p>はい。会社の大きさや業種は問いません。「この作業、画面にできる？」というご相談から承ります。</p></div></details>
+      <details><summary>補助金は使えますか？</summary><div class="a"><p>はい。SOLEON は「デジタル化・AI導入補助金2026」の登録事業者で、当社の SOLEON WORKS は IT導入補助金の対象ツールです。導入費用の 1/2（条件により 2/3）が補助されます。申請の手続きもお手伝いしますので、ご相談ください。</p></div></details>
       <details><summary>費用はどれくらいかかりますか？</summary><div class="a"><p>お話をうかがって、何を画面にするかを決めてからお見積もりします。まずはお気軽にご相談ください。</p></div></details>
     </div>
   </div>
@@ -446,7 +467,7 @@ footer a{color:#C5CDD8}
     <div class="sh">
       <p class="en">WORKS</p>
       <h2>実際につくったもの<span class="bonus">例</span></h2>
-      <p>樹脂部品をつくる工場のためにつくった、注文から出荷までをまとめたシステムです。工場の事務所と現場で、毎日使われています。（画面はすべてテストデータです）</p>
+      <p>樹脂部品をつくる工場のためにつくった、注文から出荷までをまとめたシステム「SOLEON WORKS」です。工場の事務所と現場で、毎日使われています。（画面はすべてテストデータです）</p>
     </div>
     <div class="wk">
       <figure><div class="pc"><img src="img/stock-table.webp" alt="在庫表。品番ごとに日ごとの出荷・入荷・在庫の見込みが並ぶ" width="1600" height="1000" loading="lazy"></div><figcaption><b>在庫表</b><span>注文書を取り込むと、作る数と在庫が切れる日が出ます。</span></figcaption></figure>
