@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>オーダーメイド SaaS | 株式会社SOLEON</title>
-<meta name="description" content="株式会社SOLEONのオーダーメイド SaaS。紙・Excel・ホワイトボードでしている仕事を、お話をうかがいながら、その会社だけのシステムにします。オーダーメイド SaaS とは何か、開発の進め方をご紹介します。">
+<title>SOLEON WORKS｜製造業のための業務システム | 株式会社SOLEON</title>
+<meta name="description" content="SOLEON が自社で開発する、製造業のための業務システム SOLEON WORKS。受注・在庫・生産の予定・日報を、御社の呼び方・並び・一人ひとりの作業に合わせて設定します。IT導入補助金（デジタル化・AI導入補助金2026）の対象ツールです。">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#0F1B2D">
-<meta property="og:title" content="オーダーメイド SaaS | 株式会社SOLEON">
-<meta property="og:description" content="株式会社SOLEONのオーダーメイド SaaS。紙・Excel・ホワイトボードでしている仕事を、お話をうかがいながら、その会社だけのシステムにします。オーダーメイド SaaS とは何か、開発の進め方をご紹介します。">
+<meta property="og:title" content="SOLEON WORKS｜製造業のための業務システム | 株式会社SOLEON">
+<meta property="og:description" content="SOLEON が自社で開発する、製造業のための業務システム SOLEON WORKS。受注・在庫・生産の予定・日報を、御社の呼び方・並び・一人ひとりの作業に合わせて設定します。IT導入補助金（デジタル化・AI導入補助金2026）の対象ツールです。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://soleon.jp/works/">
 <meta property="og:image" content="https://soleon.jp/works/img/board.webp">
@@ -312,6 +312,83 @@ footer a{color:#C5CDD8}
 .wk figcaption b{display:block;font-size:16px}
 .wk figcaption span{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
 @media (max-width:860px){.wk{grid-template-columns:1fr}}
+/* ---- v3 (2026-12) ---- */
+.hero h1{font-size:52px}
+.hero .regi{margin-top:28px;display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:3px solid var(--pink)}
+.hero .regi b{font-size:14px}
+.hero .regi span{font-size:13px;color:var(--mute)}
+.hv{position:relative;padding-bottom:48px}
+.hv .pc{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.hv .ph{position:absolute;right:-16px;bottom:0;width:38%;border-radius:12px;overflow:hidden;border:5px solid var(--navy);background:#fff}
+@media (max-width:960px){.hero h1{font-size:40px}}
+@media (max-width:640px){.hero h1{font-size:31px}.hv{padding-bottom:36px}.hv .ph{right:-4px}}
+.sh h2 .nm,.sh h2 em{font-style:normal;font-family:var(--num);color:var(--pink)}
+/* manga */
+.sh.mh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.sh.mh .btn{flex:none}
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(32px,calc((100vw - var(--w))/2 + 32px)) 12px;scroll-padding-left:max(32px,calc((100vw - var(--w))/2 + 32px));scrollbar-width:thin}
+.strip .pg{flex:0 0 280px;scroll-snap-align:start;text-decoration:none;color:inherit}
+.strip .pg img{border-radius:6px;border:1px solid var(--line);background:#fff;transition:transform .15s}
+.strip .pg:hover img{transform:translateY(-3px)}
+.strip .cap{display:block;margin-top:14px}
+.strip .cap i{font-style:normal;font-family:var(--num);font-weight:600;font-size:13px;color:var(--mute);letter-spacing:.08em}
+.strip .cap b{display:block;font-size:16px;margin-top:2px}
+.strip .cap small{display:block;font-size:13px;color:var(--ink2);line-height:1.7;margin-top:4px}
+.strip .pg:nth-child(n+5) .cap i{color:var(--pink)}
+@media (max-width:860px){.sh.mh{flex-direction:column;align-items:stretch}.sh.mh .btn{width:100%}.strip{gap:12px;padding:0 16px 8px;scroll-padding-left:16px}.strip .pg{flex-basis:74%}}
+.mflow{list-style:none;display:flex;flex-wrap:wrap;gap:8px 0;margin:-24px 0 32px}
+.mflow li{display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--ink2)}
+.mflow li+li::before{content:"";width:18px;height:1.5px;background:var(--line);margin:0 8px}
+.mflow li.ok{color:var(--pink)}
+@media (max-width:860px){.mflow{margin:-8px 0 24px}.mflow li{font-size:12px}.mflow li+li::before{width:10px;margin:0 5px}}
+/* features grid */
+.feat{margin-top:72px}
+.fhd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.fhd h3{font-size:34px;line-height:1.4}
+.fhd h3 em{font-style:normal;color:var(--pink)}
+.fhd p{max-width:440px;font-size:15px;color:var(--ink2)}
+@media (max-width:860px){.feat{margin-top:48px}.fhd{flex-direction:column;align-items:flex-start;gap:8px}.fhd h3{font-size:26px}}
+/* vs table */
+.vs{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.vs .r{display:grid;grid-template-columns:150px 1fr 1fr 1.25fr}
+.vs .r>*{padding:18px 22px;font-size:15px;line-height:1.7}
+.vs .r+.r{border-top:1px solid var(--line)}
+.vs .h>*{font-weight:600;font-size:14px;background:var(--soft)}
+.vs .r .k{font-weight:600;color:var(--ink2);background:var(--soft)}
+.vs .r .us{background:var(--pinkbg);font-weight:600}
+.vs .h .us{background:var(--navy);color:#fff}
+@media (max-width:860px){.vs .r{grid-template-columns:1fr 1fr 1.2fr}.vs .r .k{grid-column:1/-1;padding:8px 14px;font-size:13px}.vs .h>span:first-child{display:none}.vs .r>*{padding:12px 12px;font-size:13px}}
+/* works extras */
+/* subsidy */
+.hj{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:36px 40px}
+.hj .bar{display:flex;gap:16px;height:180px}
+.hj .bar>div{flex:1;border-radius:8px;display:flex;flex-direction:column;justify-content:flex-end}
+.hj .bar .full{height:100%;background:var(--navy);color:#fff;padding:14px;font-size:13px;font-weight:600}
+.hj .bar .half{height:100%}.hj .bar .half span{flex:1}
+.hj .bar .half span{display:flex;align-items:flex-end;padding:12px 14px;font-size:13px;font-weight:600;border-radius:0 0 8px 8px;background:var(--navy);color:#fff}
+.hj .bar .half .sb{order:-1;border:2px dashed var(--pink);background:var(--pinkbg);color:var(--pink);border-radius:8px 8px 0 0;align-items:center}
+.nums{display:grid;grid-template-columns:repeat(3,1fr)}
+.nums div{padding:4px 20px}
+.nums div+div{border-left:1px solid var(--line)}
+.nums dt{font-size:13px;color:var(--mute)}
+.nums dd b{display:block;font-family:var(--num);font-size:40px;font-weight:600;line-height:1.25;color:var(--ink)}
+.nums dd b i{font-style:normal;font-family:var(--sans);font-size:16px;margin-left:2px}
+.nums dd small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.hflow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px;counter-reset:h}
+.hflow li{counter-increment:h;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 20px}
+.hflow li::before{content:counter(h,decimal-leading-zero);font-family:var(--num);font-weight:600;color:var(--pink);font-size:13px;letter-spacing:.1em}
+.hflow b{display:block;font-size:16px;margin-top:4px}
+.hflow span{display:block;font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.7}
+.idno{margin-top:24px;display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.idno>div{padding:18px 20px 18px 0}
+.idno>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.idno span{display:block;font-size:12px;color:var(--mute)}
+.idno b{display:block;font-size:16px}
+.idno small{display:block;font-family:var(--num);font-size:13px;color:var(--ink2)}
+.idno p{padding:18px 0 18px 20px;border-left:1px solid var(--line);font-size:13px;color:var(--ink2);line-height:1.8}
+@media (max-width:860px){.hj{grid-template-columns:1fr;padding:22px 18px;gap:24px}.hj .bar{height:140px;max-width:320px}.nums div{padding:0 10px}.nums dd b{font-size:28px}.hflow{grid-template-columns:1fr 1fr;gap:10px}.hflow li{padding:16px}.idno{grid-template-columns:1fr 1fr}.idno p{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0}}
+@media (max-width:480px){.hflow{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr 1fr}.nums dd b{font-size:24px}.nums dd b i{font-size:12px}}
+
 /* subsidy band */
 .hojo{display:block;background:var(--navy);color:#fff;text-decoration:none}
 .hojo .wrap{display:flex;align-items:center;gap:14px;min-height:48px;padding-top:8px;padding-bottom:8px;font-size:14px;line-height:1.6}
@@ -324,6 +401,17 @@ footer a{color:#C5CDD8}
 .hojo .go::after{content:"";width:6px;height:6px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
 .hojo:hover .go{color:#fff}
 @media (max-width:860px){.hojo .wrap{flex-wrap:wrap;gap:6px 10px;font-size:13px}.hojo p{flex-basis:100%;order:2}.hojo p span{display:block;margin-left:0}.hojo .go{margin-left:auto}}
+/* features: main 8 + more */
+.big8{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.big8 li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 8px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.big8 svg{fill:none;stroke:var(--pink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.big8 svg{width:56px;height:56px;padding:13px;border-radius:14px;background:var(--pinkbg)}
+.more{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.more b{font-size:14px}
+.more ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.more li{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.more li.add{background:var(--pink);color:#fff;font-weight:600}
+@media (max-width:860px){.big8{grid-template-columns:repeat(4,1fr);gap:8px}.big8 li{padding:12px 2px;font-size:11px;gap:6px}.big8 svg{width:42px;height:42px;padding:9px}.more{padding:14px 16px}}
 </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-055V7YHC94"></script>
   <script>
@@ -346,9 +434,9 @@ footer a{color:#C5CDD8}
 <header class="top">
   <div class="wrap">
     <img src="img/logo.png" alt="SOLEON" width="355" height="56">
-    <span class="sv">オーダーメイド SaaS</span>
+    <span class="sv">SOLEON WORKS</span>
     <nav aria-label="ページ内">
-      <a href="#about">オーダーメイド SaaS とは</a><a href="#flow">進め方</a><a href="#faq">よくある質問</a><a href="#works">つくったもの</a>
+      <a href="#diff">パッケージとの違い</a><a href="#works">できること</a><a href="#hojo">補助金</a><a href="#flow">進め方</a><a href="#faq">よくある質問</a>
     </nav>
     <a class="btn p s" href="#contact">相談する</a>
   </div>
@@ -358,89 +446,132 @@ footer a{color:#C5CDD8}
   <div class="wrap">
     <div class="g">
       <div>
-        <span class="eb">株式会社SOLEON のオーダーメイド SaaS</span>
-        <h1>御社のためだけの<br>システムを、<br><em>オーダーメイド</em>で<br>つくります。</h1>
-        <p class="lead">紙・Excel・ホワイトボードでしている仕事を、お話をうかがいながら、その会社だけの画面にします。業種や会社の大きさは問いません。</p>
+        <span class="eb">SOLEON が自社で開発する、製造業のための業務システム</span>
+        <h1><em>十人十色</em>の、<br>業務システム。</h1>
+        <p class="lead">同じ工場でも、事務は注文、現場は今日の段取り、社長は全体を見たい。業務システム「SOLEON WORKS」は、パッケージのように全員に同じ画面を渡しません。現場の一人ひとりにお話を伺い、その方の仕事に合わせて開発します。</p>
         <div class="acts">
-          <a class="btn p" href="#flow">進め方を見る</a>
-          <a class="btn o" href="#contact">相談する</a>
+          <a class="btn p" href="#contact">相談する</a>
+          <a class="btn o" href="#hojo">補助金について</a>
         </div>
+        <p class="regi"><b>デジタル化・AI導入補助金2026 登録事業者</b><span>SOLEON WORKS は IT導入補助金の対象ツールです</span></p>
       </div>
-      <div class="dg" role="img" aria-label="紙・Excel・FAX・ホワイトボードの仕事を、御社専用の画面にまとめる図">
-        <div class="src"><span><i></i>紙の台帳</span><span class="xl"><i></i>Excel</span><span><i></i>FAX の注文書</span><span><i></i>ホワイトボード</span></div>
-        <div class="to"></div>
-        <div class="devs">
-          <span class="own">御社専用</span>
-          <div class="app"><div class="bar"><b></b>YOUR COMPANY</div><div class="bd"><div class="nv"><i></i><i></i><i></i><i></i><i></i></div><div class="mn"><span class="t"></span><div class="k"><i></i><i></i><i></i></div><div class="r"><i></i><i></i><i></i><i></i></div><div class="r"><i></i><i></i><i></i><i></i></div><div class="r"><i></i><i></i><i></i><i></i></div></div></div></div>
-          <div class="phn"><i></i><i></i><i></i><i></i></div>
-        </div>
+      <div class="hv">
+        <div class="pc"><img src="img/stock-table.webp" alt="SOLEON WORKS の在庫表。品番ごとに日ごとの出荷・入荷・在庫の見込みが並ぶ" width="1600" height="1000"></div>
+        <div class="ph"><img src="img/tablet-entry.webp" alt="現場のタブレットの日報" width="1600" height="1200"></div>
       </div>
     </div>
     <div class="promise">
-      <div><b>1社ずつ、一からつくる</b><span>決まった型に当てはめず、お話から形を決めます</span></div>
-      <div><b>いまの言葉のまま</b><span>社内で使っている呼び方や並びを、そのまま画面に</span></div>
-      <div><b>いつもの機械で</b><span>パソコン・タブレット・スマホで開くだけ</span></div>
-      <div><b>使いながら直す</b><span>出てきた要望を、あとから足していけます</span></div>
+      <div><b>いまの呼び方のまま</b><span>「注文書」でも「在庫表」でも。社内の言い方で画面を出します</span></div>
+      <div><b>人ごとに、最初の画面</b><span>事務は注文、現場は今日の作業、社長は全体</span></div>
+      <div><b>困っている所から</b><span>全部を一度に替えず、いちばん手間な仕事から</span></div>
+      <div><b>使いながら良くなる</b><span>自社開発なので、出てきた声をすぐ取り入れます</span></div>
     </div>
   </div>
 </section>
 
-<section class="sec soft" id="about">
+<section class="sec soft" id="manga">
+  <div class="wrap">
+    <div class="sh mh">
+      <div>
+        <p class="en">MANGA</p>
+        <h2>漫画でわかる、SOLEON の入り方</h2>
+        <p>ある工場の事務所に、SOLEON が入っていく話。困っている朝から、紙の山がなくなる朝まで。</p>
+      </div>
+      <a class="btn o" href="../manga/">全11ページを読む</a>
+    </div>
+    <ol class="mflow" aria-label="話の流れ"><li>困っている</li><li>合うものがない</li><li>まず見せてもらう</li><li>紙に書いてある</li><li class="ok">画面になった</li><li class="ok">その日に直す</li><li class="ok">紙の山がなくなった</li></ol>
+  </div>
+  <div class="strip" aria-label="漫画のページ。横に送って読めます">
+        <a class="pg" href="../manga/"><img src="../manga/img/01-720.webp" width="720" height="1273" loading="lazy" alt="1ページ目。FAXの注文書を Excel に打ち直す朝。夕方、紙の山は朝と同じ高さ"><span class="cap"><i>01</i><b>困っている</b><small>FAXの注文を Excel に打ち直す毎日。夕方、紙の山は朝と同じ高さ。</small></span></a>
+        <a class="pg" href="../manga/"><img src="../manga/img/02-720.webp" width="720" height="1273" loading="lazy" alt="2ページ目。社長「うちのやり方に合うものなんて、ないよな」"><span class="cap"><i>02</i><b>合うものがない</b><small>「うちのやり方に合うものなんて、ないよな」</small></span></a>
+        <a class="pg" href="../manga/"><img src="../manga/img/03-720.webp" width="720" height="1273" loading="lazy" alt="3ページ目。SOLEONの森田「まだ、何も入れません。いつもの仕事を、横で見せてください」"><span class="cap"><i>03</i><b>まず、見せてもらう</b><small>「何を入れたら？」「まだ、何も入れません。いつもの仕事を見せてください」</small></span></a>
+        <a class="pg" href="../manga/"><img src="../manga/img/04-720.webp" width="720" height="1273" loading="lazy" alt="4ページ目。引き出しから似た表が次々に出てくる。困っていることは、紙の上に全部書いてあった"><span class="cap"><i>04</i><b>困りごとは紙に書いてある</b><small>引き出しから、みんなが自分用に作った表が次々に出てくる。</small></span></a>
+        <a class="pg" href="../manga/"><img src="../manga/img/06-720.webp" width="720" height="1273" loading="lazy" alt="6ページ目。現場はタブレットに数を入れ、社長は壁のモニタで全部を見る。電話が鳴らない"><span class="cap"><i>05</i><b>画面になった</b><small>現場はタブレットに数を入れるだけ。社長は壁のモニタで全部が見える。</small></span></a>
+        <a class="pg" href="../manga/"><img src="../manga/img/07-720.webp" width="720" height="1273" loading="lazy" alt="7ページ目。「字が、小さい」。その日の夕方には字が大きくなっていた"><span class="cap"><i>06</i><b>その日のうちに直す</b><small>「字が、小さい」。その日の夕方には、字が大きくなっていた。</small></span></a>
+        <a class="pg" href="../manga/"><img src="../manga/img/11-720.webp" width="720" height="1273" loading="lazy" alt="11ページ目。紙の山がなくなった朝。定時に「もう終わった」。社長「次は、ここも画面にしたい」"><span class="cap"><i>07</i><b>紙の山がなくなった</b><small>定時に「…もう終わった」。社長「次は、ここも画面にしたい」</small></span></a>
+  </div>
+</section>
+
+<section class="sec" id="diff">
   <div class="wrap">
     <div class="sh">
-      <p class="en">ABOUT</p>
-      <h2>オーダーメイド SaaS とは？</h2>
-      <p>難しい言葉ですが、中身はかんたんです。「オーダーメイド」と「SaaS」の2つに分けてご説明します。</p>
+      <p class="en">DIFFERENCE</p>
+      <h2>パッケージとも、一からの開発とも違います</h2>
+      <p>決まった画面に仕事を合わせるのでも、何か月もかけて一から作るのでもありません。できあがっている仕組みを、御社の現場に合わせます。</p>
     </div>
-    <div class="def">
-      <div class="c"><p class="lb">ORDER-MADE</p><h3>オーダーメイド<small>＝ 御社に合わせて仕立てる</small></h3><p>スーツを体に合わせて仕立てるように、システムを会社の仕事に合わせてつくります。使う言葉、項目、並び、押すボタンまで、いまの仕事のやり方に合わせます。</p></div>
-      <div class="c"><p class="lb">SaaS</p><h3>SaaS（サース）<small>＝ ネットで開いて使う</small></h3><p>パソコンやスマホでホームページを開くように、ネットにつながっていれば使えるしくみです。インストールは要らず、事務所でも現場でも外出先でも、同じ画面を見られます。</p></div>
-    </div>
-
-    <h3 class="h3s">ほかのやり方との違い</h3>
-    <div class="suit">
-      <div><p class="nm">既製のソフト</p><h3>既製服</h3><p class="eg">決まった形のものを買う</p><ul><li class="ok">すぐに使い始められる</li><li>仕事のやり方をソフトに合わせる</li><li>合わないところは手作業で補う</li></ul></div>
-      <div><p class="nm">これまでのシステム開発</p><h3>大がかりな注文服</h3><p class="eg">最初に全部を決めてから作る</p><ul><li class="ok">会社にぴったり合う</li><li>できあがるまで使えない</li><li>あとから直すのが大がかり</li></ul></div>
-      <div class="us"><p class="nm">SOLEON のオーダーメイド SaaS</p><h3>仕立て直せる注文服</h3><p class="eg">小さくつくって、使いながら直す</p><ul><li class="ok">会社にぴったり合う</li><li class="ok">いちばん困っているところから使える</li><li class="ok">使いながら、何度でも直せる</li></ul></div>
+    <div class="vs" role="table" aria-label="パッケージ・一からの開発・SOLEON WORKS の違い">
+      <div class="r h" role="row"><span role="columnheader"></span><span role="columnheader">既製のパッケージ</span><span role="columnheader">一から作るシステム開発</span><span class="us" role="columnheader">SOLEON WORKS</span></div>
+      <div class="r" role="row"><span class="k" role="rowheader">画面</span><span role="cell">決まった画面に、仕事を合わせる</span><span role="cell">御社専用につくる</span><span class="us" role="cell">呼び方・並び・人ごとの画面を、御社に合わせて設定</span></div>
+      <div class="r" role="row"><span class="k" role="rowheader">使い始め</span><span role="cell">すぐ</span><span role="cell">できあがるまで数か月〜</span><span class="us" role="cell">いちばん困っている仕事から、すぐ</span></div>
+      <div class="r" role="row"><span class="k" role="rowheader">直したいとき</span><span role="cell">提供元の対応しだい</span><span role="cell">追加の開発になる</span><span class="us" role="cell">使いながら、その都度</span></div>
+      <div class="r" role="row"><span class="k" role="rowheader">IT導入補助金</span><span role="cell">対象の製品もある</span><span role="cell">対象外</span><span class="us" role="cell">対象（費用の 1/2）</span></div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="flow">
+<section class="sec soft" id="works">
+  <div class="wrap">
+    <div class="sh">
+      <p class="en">WORKS</p>
+      <h2>SOLEON WORKS でできること</h2>
+      <p>樹脂部品の工場をはじめ、いくつもの工場の事務所と現場で毎日使われています。（画面はすべてテストデータです）</p>
+    </div>
+    <div class="wk">
+      <figure><div class="pc"><img src="img/stock-table.webp" alt="在庫表。品番ごとに日ごとの出荷・入荷・在庫の見込みが並ぶ" width="1600" height="1000" loading="lazy"></div><figcaption><b>受注と在庫</b><span>注文書を取り込むと、作る数と在庫が切れる日が出ます。</span></figcaption></figure>
+      <figure><div class="pc"><img src="img/plan.webp" alt="生産の予定。機械ごとに品番・個数・開始予定が並ぶ" width="1600" height="1000" loading="lazy"></div><figcaption><b>生産の予定</b><span>ホワイトボードの代わりに、機械ごとの予定をみんなで見ます。</span></figcaption></figure>
+      <figure><div class="pc"><img src="img/tablet-entry.webp" alt="現場のタブレットの日報。良品数・不良数・達成率が大きく出る" width="1600" height="1200" loading="lazy"></div><figcaption><b>現場の日報</b><span>紙の日報の代わりに、タブレットで数を入れるだけ。</span></figcaption></figure>
+      <figure><div class="pc"><img src="img/board.webp" alt="壁のモニタ。機械ごとに作っているものと進み具合が並ぶ" width="1600" height="900" loading="lazy"></div><figcaption><b>壁のモニタ</b><span>工場の様子が、事務所の壁の画面で分かります。</span></figcaption></figure>
+    </div>
+    <div class="feat fa">
+      <div class="fhd"><h3>これ全部、<em>入っています。</em></h3><p>受注から出荷、お金、人の段取りまで。ほかに欲しい機能があれば、足すこともできます。</p></div>
+      <ul class="big8"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h4l1.5 2.5h5L16 13h4"/><path d="M5.5 5h13L20 13v6H4v-6z"/></svg><span>受注管理</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5v8L12 21l-9-4.5z"/><path d="M3 8.5 12 13l9-4.5M12 13v8"/></svg><span>在庫管理</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M8 3v4M16 3v4M6.5 13h6M10 16.5h7"/></svg><span>生産計画</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg><span>作業日報</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>出荷管理</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="m9.5 8 2.5 3 2.5-3M12 11v4.5M10 12.5h4M10 14.5h4"/></svg><span>請求書</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></svg><span>配車管理</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><path d="M3.5 19a4.5 4.5 0 0 1 9 0M11.5 19a4.5 4.5 0 0 1 9 0"/></svg><span>シフト作成</span></li></ul>
+      <div class="more"><b>ほかに 23 の機能</b><ul><li>注文書の読込</li><li>品番管理</li><li>棚卸</li><li>発注管理</li><li>原料管理</li><li>資材管理</li><li>納入日程</li><li>金型管理</li><li>成形条件</li><li>作業標準書</li><li>作業指図書</li><li>不良の記録</li><li>不良対策書</li><li>見積書</li><li>入金管理</li><li>案件収支</li><li>配車モニタ</li><li>必要人数</li><li>作業モニタ</li><li>備品の申請</li><li>5S活動</li><li>改善・要望</li><li>Excel 取込</li><li class="add">＋ 欲しい機能を足す</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="hojo">
+  <div class="wrap">
+    <div class="sh">
+      <p class="en">SUBSIDY</p>
+      <h2>IT導入補助金で、導入費用の <em class="nm">1/2</em> を補助</h2>
+      <p>SOLEON は「デジタル化・AI導入補助金2026」（旧：IT導入補助金）の登録事業者です。SOLEON WORKS は対象ツールとして登録されています。申請の書類づくりも、SOLEON が一緒に進めます。</p>
+    </div>
+    <div class="hj">
+      <div class="bar" aria-hidden="true"><div class="full"><span>導入費用</span></div><div class="half"><span>自己負担 1/2</span><span class="sb">補助 1/2</span></div></div>
+      <dl class="nums">
+        <div><dt>補助率</dt><dd><b>1/2</b><small>条件により 2/3</small></dd></div>
+        <div><dt>補助の上限</dt><dd><b>450<i>万円</i></b><small>通常枠・4つの業務以上</small></dd></div>
+        <div><dt>クラウド利用料</dt><dd><b>2<i>年分</i></b><small>最大2年分まで補助の対象</small></dd></div>
+      </dl>
+    </div>
+    <ol class="hflow">
+      <li><b>ご相談・お見積もり</b><span>補助金が使えるかも含めて、お話をうかがいます</span></li>
+      <li><b>交付申請</b><span>書類は SOLEON が用意します。御社は GビズIDプライムの取得をお願いします</span></li>
+      <li><b>交付決定のあとで契約・導入</b><span>決定の前に契約・お支払いをすると対象になりません</span></li>
+      <li><b>報告と補助金の入金</b><span>使い始めたあとの報告も、一緒に進めます</span></li>
+    </ol>
+    <div class="idno">
+      <div><span>IT導入支援事業者</span><b>株式会社SOLEON</b><small>事業者番号 ITP07-0007048</small></div>
+      <div><span>ITツール</span><b>SOLEON WORKS</b><small>ITツール番号 DL07-0051086</small></div>
+      <p>2026年度の申請は 2027年1月7日 17時まで。来年度の公募も、始まりしだいご案内します。補助率・上限は会社の規模や申請の枠で変わります。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="flow">
   <div class="wrap">
     <div class="sh">
       <p class="en">PROCESS</p>
-      <h2>開発の進め方</h2>
-      <p>難しい準備や、システムの知識はいりません。いまの仕事のやり方を見せていただくところから始めます。</p>
+      <h2>進め方</h2>
+      <p>システムの知識はいりません。いまの紙や Excel を見せていただくところから始めます。</p>
     </div>
-    <ol class="tl">
-      <li><span class="no"><small>STEP</small>01</span><div class="bx"><div><h3>お話を聞く</h3><p>困っていること、いちばん手間がかかっている仕事を教えてください。</p></div><div><span class="who">お客さまにお願いすること</span><ul><li>いま使っている紙や Excel を見せる</li><li>仕事の流れを話す</li></ul></div><div><span class="who us">SOLEON がすること</span><ul><li>現場を見て、仕事の流れを整理する</li><li>どこから画面にするかを提案する</li></ul></div></div></li>
-      <li><span class="no"><small>STEP</small>02</span><div class="bx"><div><h3>見本をつくる</h3><p>実際の画面に近い見本を見ながら、形を一緒に決めます。</p></div><div><span class="who">お客さまにお願いすること</span><ul><li>見本を見て「ここが違う」を言う</li></ul></div><div><span class="who us">SOLEON がすること</span><ul><li>画面の見本をつくる</li><li>決まるまで何度でも直す</li></ul></div></div></li>
-      <li><span class="no"><small>STEP</small>03</span><div class="bx"><div><h3>つくる</h3><p>決まった形で、まず必要なところから動くものをつくります。</p></div><div><span class="who">お客さまにお願いすること</span><ul><li>いまのデータ（Excel など）を渡す</li></ul></div><div><span class="who us">SOLEON がすること</span><ul><li>システムをつくる</li><li>いまのデータを入れて、すぐ使える状態にする</li></ul></div></div></li>
-      <li><span class="no"><small>STEP</small>04</span><div class="bx"><div><h3>現場で使ってみる</h3><p>実際の仕事の中で使っていただき、使いにくいところを見つけます。</p></div><div><span class="who">お客さまにお願いすること</span><ul><li>ふだんの仕事で使う</li><li>気になったことを伝える</li></ul></div><div><span class="who us">SOLEON がすること</span><ul><li>使い方を説明する</li><li>困りごとにその場で対応する</li></ul></div></div></li>
-      <li><span class="no"><small>STEP</small>05</span><div class="bx"><div><h3>使いながら直し続ける</h3><p>出てきた声をもとに、足して、直していきます。</p></div><div><span class="who">お客さまにお願いすること</span><ul><li>「ここも画面にしたい」を伝える</li></ul></div><div><span class="who us">SOLEON がすること</span><ul><li>直す・足す</li><li>次に楽にできる仕事を提案する</li></ul></div></div></li>
+    <ol class="steps">
+      <li><span class="s">STEP 01</span><h3>いまの仕事を見る</h3><p>紙・Excel・ホワイトボードと、仕事の流れを横で見せていただきます。</p></li>
+      <li><span class="s">STEP 02</span><h3>御社に合わせて設定</h3><p>呼び方・項目・並び、人ごとの最初の画面を、WORKS の設定で合わせます。</p></li>
+      <li><span class="s">STEP 03</span><h3>いまのデータを入れる</h3><p>品番や取引先の Excel を取り込んで、その日から使える形でお渡しします。</p></li>
+      <li><span class="s">STEP 04</span><h3>使いながら直す</h3><p>「字が小さい」「ここも画面に」を聞いて、その都度直します。</p></li>
     </ol>
-    <p class="loop"><b>一度に全部はつくりません。</b>いちばん困っている仕事から始めて、使いながら少しずつ広げていきます。だから、早くから使い始められて、ムダな機能もできません。</p>
-  </div>
-</section>
-
-<section class="sec soft" id="uses">
-  <div class="wrap">
-    <div class="sh c">
-      <p class="en">EXAMPLES</p>
-      <h2>たとえば、こんな仕事を画面にできます</h2>
-      <p>会社の「いつもの作業」なら、たいてい画面にできます。ここにないものも、ご相談ください。</p>
-    </div>
-    <div class="uses">
-      <div><b>注文・受注の管理</b><span>届いた注文をまとめて、だれでも見られるように</span></div>
-      <div><b>在庫の管理</b><span>いまいくつあるか、いつ足りなくなるか</span></div>
-      <div><b>予定・段取り</b><span>だれが、いつ、何をするかを共有</span></div>
-      <div><b>日報・作業の記録</b><span>スマホで入れて、そのまま集計に</span></div>
-      <div><b>申請と承認</b><span>購入や休みの申請を、画面とチャットで</span></div>
-      <div><b>点検・品質の記録</b><span>写真付きで残して、あとから探せる</span></div>
-      <div><b>お客さまの管理</b><span>やりとりの記録を、担当が変わっても引き継げる</span></div>
-      <div><b>手順書・マニュアル</b><span>写真入りの手順を、現場ですぐ開ける</span></div>
-    </div>
   </div>
 </section>
 
@@ -451,34 +582,17 @@ footer a{color:#C5CDD8}
       <h2>よくあるご質問</h2>
     </div>
     <div class="faq">
-      <details open><summary>システムのことがまったく分からなくても大丈夫ですか？</summary><div class="a"><p>大丈夫です。お話しいただくのは、いまの仕事のことだけです。システムの言葉は使わずに進めます。</p></div></details>
-      <details><summary>パソコンが苦手な社員が多いのですが、使えますか？</summary><div class="a"><p>はい。使う人に合わせて、押す場所を少なく、字を大きくするなど、画面のつくりを決めます。</p></div></details>
+      <details open><summary>パッケージソフトと何が違うのですか？</summary><div class="a"><p>パッケージは、決まった画面に仕事のやり方を合わせて使います。SOLEON WORKS は、画面の呼び方・項目・並び、人ごとの最初の画面を、御社の現場に合わせて設定してから使っていただきます。</p></div></details>
+      <details><summary>補助金は使えますか？</summary><div class="a"><p>はい。SOLEON は「デジタル化・AI導入補助金2026」の登録事業者で、SOLEON WORKS は IT導入補助金の対象ツールです。導入費用の 1/2（条件により 2/3）が補助されます。申請の書類づくりもお手伝いします。</p></div></details>
+      <details><summary>WORKS に無い仕事も、画面にできますか？</summary><div class="a"><p>できます。ただし WORKS に無い仕事を一から作る場合は、補助金とは別のお見積もりになります。まずは WORKS の設定でどこまで合わせられるかを、一緒に見ます。</p></div></details>
+      <details><summary>パソコンが苦手な社員が多いのですが、使えますか？</summary><div class="a"><p>はい。現場はタブレットで数を入れるだけ、のように、使う人ごとに押す所を少なくします。字の大きさなども、使いながら直します。</p></div></details>
       <details><summary>いまの Excel や紙は、どうなりますか？</summary><div class="a"><p>いまの Excel の中身を取り込んで始められます。入れたものは、いつでも Excel で開ける形で取り出せます。</p></div></details>
-      <details><summary>あとから直したくなったら？</summary><div class="a"><p>使いながら直していくのが前提です。「ここを変えたい」「これも画面にしたい」を、その都度お伝えください。</p></div></details>
-      <details><summary>小さな会社や、製造業以外でも頼めますか？</summary><div class="a"><p>はい。会社の大きさや業種は問いません。「この作業、画面にできる？」というご相談から承ります。</p></div></details>
-      <details><summary>補助金は使えますか？</summary><div class="a"><p>はい。SOLEON は「デジタル化・AI導入補助金2026」の登録事業者で、当社の SOLEON WORKS は IT導入補助金の対象ツールです。導入費用の 1/2（条件により 2/3）が補助されます。申請の手続きもお手伝いしますので、ご相談ください。</p></div></details>
-      <details><summary>費用はどれくらいかかりますか？</summary><div class="a"><p>お話をうかがって、何を画面にするかを決めてからお見積もりします。まずはお気軽にご相談ください。</p></div></details>
+      <details><summary>費用はどれくらいかかりますか？</summary><div class="a"><p>使う人数や業務の数をうかがってお見積もりします。補助金を使う場合の負担額も、あわせてお出しします。</p></div></details>
     </div>
   </div>
 </section>
 
-<section class="sec soft" id="works">
-  <div class="wrap">
-    <div class="sh">
-      <p class="en">WORKS</p>
-      <h2>実際につくったもの<span class="bonus">例</span></h2>
-      <p>樹脂部品をつくる工場のためにつくった、注文から出荷までをまとめたシステム「SOLEON WORKS」です。工場の事務所と現場で、毎日使われています。（画面はすべてテストデータです）</p>
-    </div>
-    <div class="wk">
-      <figure><div class="pc"><img src="img/stock-table.webp" alt="在庫表。品番ごとに日ごとの出荷・入荷・在庫の見込みが並ぶ" width="1600" height="1000" loading="lazy"></div><figcaption><b>在庫表</b><span>注文書を取り込むと、作る数と在庫が切れる日が出ます。</span></figcaption></figure>
-      <figure><div class="pc"><img src="img/plan.webp" alt="生産の予定。機械ごとに品番・個数・開始予定が並ぶ" width="1600" height="1000" loading="lazy"></div><figcaption><b>生産の予定</b><span>ホワイトボードの代わりに、機械ごとの予定をみんなで見ます。</span></figcaption></figure>
-      <figure><div class="pc"><img src="img/tablet-entry.webp" alt="現場のタブレットの日報。良品数・不良数・達成率が大きく出る" width="1600" height="1200" loading="lazy"></div><figcaption><b>現場の日報</b><span>紙の日報の代わりに、タブレットで数を入れるだけ。</span></figcaption></figure>
-      <figure><div class="pc"><img src="img/board.webp" alt="壁のモニタ。機械ごとに作っているものと進み具合が並ぶ" width="1600" height="900" loading="lazy"></div><figcaption><b>壁のモニタ</b><span>工場の様子が、事務所の壁の画面で分かります。</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="company">
+<section class="sec soft" id="company">
   <div class="wrap">
     <div class="co">
       <div class="sh"><p class="en">COMPANY</p><h2>会社概要</h2></div>
@@ -486,6 +600,7 @@ footer a{color:#C5CDD8}
         <div><dt>商号</dt><dd>株式会社SOLEON</dd></div>
         <div><dt>代表者</dt><dd>森田大介</dd></div>
         <div><dt>事業内容</dt><dd>社内IT・情報システム支援、業務効率化支援、AI活用支援、試作支援</dd></div>
+        <div><dt>補助金</dt><dd>デジタル化・AI導入補助金2026 登録事業者（IT導入支援事業者）</dd></div>
         <div><dt>ホームページ</dt><dd><a href="https://soleon.jp/" target="_blank" rel="noopener">soleon.jp</a></dd></div>
       </dl>
     </div>
@@ -498,7 +613,7 @@ footer a{color:#C5CDD8}
       <div>
         <p class="en">CONTACT</p>
         <h2>まずは、いまの紙や Excel を<br>見せてください。</h2>
-        <p>「これ、画面にできる？」の一言から、お気軽にどうぞ。どこから楽にするかを、一緒に決めます。</p>
+        <p>「これ、画面にできる？」「補助金は使える？」の一言から、お気軽にどうぞ。</p>
       </div>
       <div class="box">
         <a class="btn p" href="https://soleon.jp/#contact" target="_blank" rel="noopener">相談する</a>
