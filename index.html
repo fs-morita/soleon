@@ -20,12 +20,14 @@
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <script>
-    // トップの動画は開くたびに替わる。初めての人はどちらかをランダム、次からは前と違う方。
-    // 名前を足せば増やせる（video/名前-01〜04.mp4・-s.mp4 と img/hero-名前.webp。前の機械の動画は "machine"）
+    // トップの動画は開くたびにランダムで替わる。前に出した物は続けて出さない。
+    // machine＝部品が集まって1台の機械になる、zumen＝図面が部品になる、town＝夜の工場の町。
+    // 名前を足せば増やせる（video/名前-01〜04.mp4・-s.mp4 と img/hero-名前.webp）
     (function () {
-      var films = ["zumen", "town"], key = "soleon-hero", last = -1;
-      try { last = films.indexOf(localStorage.getItem(key)); } catch (e) {}
-      var film = films[last < 0 ? Math.floor(Math.random() * films.length) : (last + 1) % films.length];
+      var films = ["machine", "zumen", "town"], key = "soleon-hero", last = null;
+      try { last = localStorage.getItem(key); } catch (e) {}
+      var rest = films.filter(function (name) { return name !== last; });
+      var film = rest[Math.floor(Math.random() * rest.length)];
       try { localStorage.setItem(key, film); } catch (e) {}
       document.documentElement.setAttribute("data-film", film);
       var link = document.createElement("link");
@@ -99,7 +101,7 @@
       <div class="pin-stage hero-stage">
         <div class="hero-media" aria-hidden="true" data-hero-media>
           <!-- 常時再生の4カット（Blender で作った3D）。どの動画かは head で決めた data-film、送りは main.js。
-               前の動画は video/machine-01〜04.mp4（機械）と video/hero-01〜04.mp4（実写風）に残してある -->
+               前の実写風の動画は video/hero-01〜04.mp4 に残してある -->
           <img class="hero-poster" width="1600" height="900" alt="" fetchpriority="high" decoding="async" data-hero-poster>
           <noscript><img class="hero-poster" src="img/hero-zumen.webp" width="1600" height="900" alt=""></noscript>
           <div class="hero-videos" data-hero-videos>
