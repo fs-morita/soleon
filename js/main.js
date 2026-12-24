@@ -124,7 +124,7 @@
      4カットを重ね、表示中の1本だけを見せる。切り替えはタイマーが主で、
      スクロールでも進む。スクロールを止めても画面は動き続ける
      ---------------------------------------------------------- */
-  var CUT_MS = 5000;
+  var CUT_MS = 4500; // 1カットは約4.7秒。終わる前に次へ送る
   var heroMedia = document.querySelector("[data-hero-media]");
   var heroPoster = document.querySelector("[data-hero-poster]");
   var videoHost = document.querySelector("[data-hero-videos]");
@@ -137,7 +137,9 @@
     var video = cuts[i];
     if (!video || video.dataset.loaded) return;
     video.dataset.loaded = "1";
-    video.src = video.getAttribute("data-cut");
+    // スマホには小さく書き出した方を渡す（machine-01.mp4 → machine-01-s.mp4）
+    var src = video.getAttribute("data-cut");
+    video.src = window.innerWidth <= 760 ? src.replace(".mp4", "-s.mp4") : src;
     video.load();
   }
 
@@ -159,6 +161,8 @@
     for (var i = 0; i < cuts.length; i++) {
       cuts[i].classList.toggle("is-active", i === next);
     }
+    // 組み上がる動きを毎回頭から見せる（前に止めた所の続きから始めない）
+    if (cuts[next].currentTime > 0) cuts[next].currentTime = 0;
     playCut(next);
     loadCut((next + 1) % cuts.length); // 次のカットを先に用意する
 
@@ -178,10 +182,19 @@
   function scheduleCut() {
     window.clearTimeout(cutTimer);
     if (reduceMotion.matches || document.hidden) return;
-    cutTimer = window.setTimeout(function () {
-      setCut(cutIndex + 1);
-      scheduleCut();
-    }, CUT_MS);
+    cutTimer = window.setTimeout(advanceCut, CUT_MS);
+  }
+
+  // 次の映像が届いていなければ、今のカットを回したまま待つ（遅い回線で黒くしない）
+  function advanceCut() {
+    var upcoming = cuts[(cutIndex + 1) % cuts.length];
+    if (upcoming.readyState < 3) {
+      playCut((cutIndex + 1) % cuts.length); // iPhone は再生を頼むまで読み込まない
+      cutTimer = window.setTimeout(advanceCut, 400);
+      return;
+    }
+    setCut(cutIndex + 1);
+    scheduleCut();
   }
 
   function startCuts() {
