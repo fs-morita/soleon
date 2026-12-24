@@ -11,7 +11,7 @@
   <meta property="og:title" content="株式会社SOLEON｜製造業の業務システム・情報システム代行・AI活用">
   <meta property="og:description" content="製造業のための、社外戦略室。業務システム SOLEON WORKS、情報システム部の代行、AI活用、試作まで。IT導入支援事業者（デジタル化・AI導入補助金2026）。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://soleon.jp/img/hero-machine.webp">
+  <meta property="og:image" content="https://soleon.jp/img/hero-zumen.webp">
   <meta property="og:url" content="https://soleon.jp/">
   <meta property="og:site_name" content="株式会社SOLEON">
   <meta property="og:locale" content="ja_JP">
@@ -19,7 +19,20 @@
   <link rel="icon" href="img/favicon.ico" sizes="any">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="preload" href="img/hero-machine.webp" as="image">
+  <script>
+    // トップの動画は開くたびに替わる。初めての人はどちらかをランダム、次からは前と違う方。
+    // 名前を足せば増やせる（video/名前-01〜04.mp4・-s.mp4 と img/hero-名前.webp。前の機械の動画は "machine"）
+    (function () {
+      var films = ["zumen", "town"], key = "soleon-hero", last = -1;
+      try { last = films.indexOf(localStorage.getItem(key)); } catch (e) {}
+      var film = films[last < 0 ? Math.floor(Math.random() * films.length) : (last + 1) % films.length];
+      try { localStorage.setItem(key, film); } catch (e) {}
+      document.documentElement.setAttribute("data-film", film);
+      var link = document.createElement("link");
+      link.rel = "preload"; link.as = "image"; link.href = "img/hero-" + film + ".webp";
+      document.head.appendChild(link);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Noto+Sans+JP:wght@100..900&amp;display=swap" rel="stylesheet">
@@ -85,15 +98,25 @@
     <section class="hero pin" id="top" aria-labelledby="hero-title" data-hero>
       <div class="pin-stage hero-stage">
         <div class="hero-media" aria-hidden="true" data-hero-media>
-          <!-- 常時再生の4カット（Blender で作った3D。部品が集まって1台の機械になる）。active だけ表示し、タイマーで切り替わる。
-               前の実写風の4本は video/hero-01〜04.mp4・img/hero-poster.webp に残してある -->
-          <img class="hero-poster" src="img/hero-machine.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async" data-hero-poster>
+          <!-- 常時再生の4カット（Blender で作った3D）。どの動画かは head で決めた data-film、送りは main.js。
+               前の動画は video/machine-01〜04.mp4（機械）と video/hero-01〜04.mp4（実写風）に残してある -->
+          <img class="hero-poster" width="1600" height="900" alt="" fetchpriority="high" decoding="async" data-hero-poster>
+          <noscript><img class="hero-poster" src="img/hero-zumen.webp" width="1600" height="900" alt=""></noscript>
           <div class="hero-videos" data-hero-videos>
-            <video muted loop playsinline preload="none" data-cut="video/machine-01.mp4"></video>
-            <video muted loop playsinline preload="none" data-cut="video/machine-02.mp4"></video>
-            <video muted loop playsinline preload="none" data-cut="video/machine-03.mp4"></video>
-            <video muted loop playsinline preload="none" data-cut="video/machine-04.mp4"></video>
+            <video muted loop playsinline preload="none"></video>
+            <video muted loop playsinline preload="none"></video>
+            <video muted loop playsinline preload="none"></video>
+            <video muted loop playsinline preload="none"></video>
           </div>
+          <script>
+            (function () {
+              var film = document.documentElement.getAttribute("data-film");
+              document.querySelector("[data-hero-poster]").src = "img/hero-" + film + ".webp";
+              document.querySelectorAll("[data-hero-videos] video").forEach(function (video, i) {
+                video.setAttribute("data-cut", "video/" + film + "-0" + (i + 1) + ".mp4");
+              });
+            })();
+          </script>
 
           <canvas class="hero-dust" data-hero-dust></canvas>
 
