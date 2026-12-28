@@ -1845,8 +1845,7 @@ html:not(.js) .header::after { opacity: 1; }
   line-height: 2.1;
 }
 .wh-copy p:last-child { margin-bottom: 0; }
-.light .wh-copy p { color: rgba(11, 13, 15, 0.82); }
-.wh-copy .wh-sign { font-size: 15px; color: var(--on-light-2); }
+.wh-copy b { color: #fff; font-weight: 500; }
 .wh-source { margin: clamp(16px, 1.6vw, 24px) 0 0; color: var(--on-dark-2); font-size: 13.5px; line-height: 1.9; }
 
 /* 暇 → 学校 */
@@ -1881,15 +1880,7 @@ html:not(.js) .header::after { opacity: 1; }
   background: var(--on-light);
   opacity: 0.35;
 }
-.future-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 88px);
-  align-items: start;
-  margin-top: clamp(60px, 8vw, 128px);
-}
-.future .wh-copy { margin-top: 0; }
-.wh.future .display { font-size: clamp(31px, 3.9vw, 62px); }
+.section.future { padding-block: clamp(52px, 6vw, 104px); }
 
 /* 分割の図。54枚の三角が、前の形（--a）から自分の形（--b）へ動く */
 .how-steps {
@@ -1914,15 +1905,6 @@ html:not(.js) .header::after { opacity: 1; }
 .hexfig-next { fill: none; stroke: var(--magenta-bright); stroke-width: 0.8; stroke-dasharray: 3 4; opacity: 0.75; }
 .js .how-steps:not(.is-in) .hexfig polygon { transform: translate(var(--a)) rotate(var(--ar)); fill: rgba(255, 255, 255, 0.4); }
 .how-steps h3 { margin: clamp(20px, 2.4vw, 36px) 0 10px; font-size: clamp(19px, 1.7vw, 25px); font-weight: 500; line-height: 1.5; letter-spacing: -0.01em; }
-.how-steps p { margin: 0; color: rgba(255, 255, 255, 0.72); font-size: 15px; line-height: 1.95; }
-.how-belief {
-  margin: clamp(72px, 9vw, 144px) 0 0;
-  font-size: clamp(24px, 3.1vw, 48px);
-  font-weight: 300;
-  line-height: 1.75;
-  letter-spacing: -0.03em;
-}
-
 /* たとえば SOLEON WORKS */
 .what-works {
   position: relative;
@@ -1985,14 +1967,14 @@ html:not(.js) .header::after { opacity: 1; }
   .schole i { min-width: 8px; margin-top: 5vw; }
 }
 
-/* How の締め：楽をするために、本気で頑張る */
-.how-creed {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 88px);
-  align-items: start;
-  margin-top: clamp(64px, 8vw, 128px);
+/* 理念はスマホで1つが1画面に収まる長さにする */
+@media (max-width: 760px) {
+  .wh:not(.future) { padding-top: 72px; }
+  .wh-grid { gap: 26px; }
+  .wh-word { font-size: 88px; }
+  .wh-copy { margin-top: 22px; }
+  .wh-copy p { line-height: 1.95; }
+  .how-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
+  .how-steps li { display: block; padding: 0; }
+  .how-steps h3 { margin: 12px 0 0; font-size: 12.5px; text-align: center; word-break: auto-phrase; }
 }
-.how-creed .how-belief { margin: 0; font-size: clamp(31px, 3.9vw, 62px); line-height: 1.45; }
-.how-creed .wh-copy { margin-top: 0; }
-@media (max-width: 1040px) { .how-creed { grid-template-columns: minmax(0, 1fr); } }
