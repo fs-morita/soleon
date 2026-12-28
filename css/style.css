@@ -1938,6 +1938,37 @@ html:not(.js) .header::after { opacity: 1; }
 .what-works > i { position: absolute; right: 8px; top: 50%; font-family: var(--mono); font-style: normal; font-size: 22px; line-height: 1; transform: translateY(-50%); transition: color 0.3s ease; }
 .what-works:hover > i, .what-works:hover strong { color: var(--magenta-bright); }
 
+.service-intro .wh-copy { margin-top: 0; }
+.what .what-works { margin-top: clamp(48px, 6vw, 88px); border-bottom: 0; padding-bottom: 0; }
+.what .service-list { margin-top: clamp(40px, 5vw, 72px); }
+
+/* 一番上のキャッチコピー */
+.hero .hero-title { font-size: clamp(44px, 6.6vw, 106px); }
+.hero-sub {
+  display: block;
+  margin-top: clamp(20px, 2.4vw, 36px);
+  font-size: clamp(18px, 1.9vw, 29px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.hero-sub, .hero .hero-lead { word-break: auto-phrase; }
+.hero .hero-lead { margin-top: clamp(16px, 1.8vw, 26px); }
+.hero .hero-lead b { display: block; color: var(--text, #fff); font-weight: 500; }
+.sp-br { display: none; }
+@media (max-width: 760px) {
+  .hero .hero-title { font-size: clamp(34px, 11vw, 56px); font-weight: 300; }
+  .hero .hero-sub { font-weight: 400; }
+  .sp-br { display: inline; }
+  /* 建物の明るい窓に細い字が重なって読みにくいので、字の後ろだけ暗くする */
+  .hero-body .shell { position: relative; }
+  .hero-body .shell::before {
+    content: ""; position: absolute; z-index: -1; inset: -70px calc(50% - 50vw) 0;
+    background: linear-gradient(180deg, rgba(10, 12, 14, 0) 0, rgba(10, 12, 14, 0.78) 90px, rgba(10, 12, 14, 0.6) 100%);
+  }
+}
+@media (min-width: 761px) and (max-height: 820px) { .hero .hero-title { font-size: clamp(38px, 5.2vw, 74px); } }
+
 @media (max-width: 1040px) {
   .wh-grid, .future-grid { grid-template-columns: minmax(0, 1fr); }
   .how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
