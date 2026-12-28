@@ -1984,3 +1984,15 @@ html:not(.js) .header::after { opacity: 1; }
   .schole b { font-size: 9.4vw; }
   .schole i { min-width: 8px; margin-top: 5vw; }
 }
+
+/* How の締め：楽をするために、本気で頑張る */
+.how-creed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 88px);
+  align-items: start;
+  margin-top: clamp(64px, 8vw, 128px);
+}
+.how-creed .how-belief { margin: 0; font-size: clamp(31px, 3.9vw, 62px); line-height: 1.45; }
+.how-creed .wh-copy { margin-top: 0; }
+@media (max-width: 1040px) { .how-creed { grid-template-columns: minmax(0, 1fr); } }
