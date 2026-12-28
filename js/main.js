@@ -416,7 +416,7 @@
   function buildSpine() {
     if (!spineHost) return;
     var main = document.getElementById("main");
-    var about = document.getElementById("about");
+    var about = document.getElementById("why");
     var contact = document.getElementById("contact");
     if (!main || !about || !contact) return;
 
@@ -474,7 +474,7 @@
       marks.push({ group: group, at: y / height });
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll("main .sec-head, .contact .sec-name"), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll("main .sec-head, main .wh-word, .contact .sec-name"), function (el) {
       addMark(el, false);
     });
     Array.prototype.forEach.call(document.querySelectorAll(".service-item .service-kicker"), function (el) {
