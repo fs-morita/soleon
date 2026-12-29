@@ -712,6 +712,7 @@
      お問い合わせフォーム
      ---------------------------------------------------------- */
   var contactForm = document.querySelector("[data-contact-form]");
+  var contactReady = Date.now();
 
   function setFormStatus(form, message, type) {
     var status = form.querySelector("[data-form-status]");
@@ -727,7 +728,7 @@
     var name = field.previousElementSibling.firstChild.textContent;
     var message = "";
     if (!field.value.trim()) message = name + "を入れてください。";
-    else if (field.type === "email" && !field.checkValidity()) message = "メールアドレスの形を確かめてください。";
+    else if (field.type === "email" && !(field.checkValidity() && /\.[^.@\s]+$/.test(field.value.trim()))) message = "メールアドレスの形を確かめてください。";
     box.textContent = message;
     box.hidden = !message;
     field.setAttribute("aria-invalid", message ? "true" : "false");
@@ -748,48 +749,24 @@
 
       var submitButton = contactForm.querySelector("button[type='submit']");
       var submitLabel = submitButton;
-      var formData = new FormData(contactForm);
-      var email = formData.get("email");
-      var endpoint = [
-        "https://formsubmit.co/ajax/",
-        contactForm.dataset.contactUser,
-        "@",
-        contactForm.dataset.contactDomain,
-        ".",
-        contactForm.dataset.contactTld
-      ].join("");
-
-      if (typeof email === "string") formData.set("_replyto", email);
-
-      if (contactForm.dataset.contactCcUser) {
-        formData.set(
-          "_cc",
-          [
-            contactForm.dataset.contactCcUser,
-            "@",
-            contactForm.dataset.contactDomain,
-            ".",
-            contactForm.dataset.contactTld
-          ].join("")
-        );
-      }
+      var data = { page: location.pathname, elapsed: Date.now() - contactReady };
+      new FormData(contactForm).forEach(function (value, key) { data[key] = value; });
 
       setFormStatus(contactForm, "送信中です。", "");
       if (submitButton) submitButton.disabled = true;
       if (submitLabel) submitLabel.textContent = "送信中…";
 
-      fetch(endpoint, {
+      fetch("https://d3anyv1g3iuzpt.cloudfront.net/api/contact", {
         method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" }
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json" }
       })
         .then(function (response) {
           if (!response.ok) throw new Error("Form submission failed");
           return response.json();
         })
         .then(function (result) {
-          // 送り先の側で断られた時も 200 で返るので、中身を見る
-          if (String(result.success) === "false") throw new Error(result.message);
+          if (!result.ok) throw new Error(result.error);
           contactForm.reset();
           setFormStatus(contactForm, "送信しました。内容を確認のうえご連絡します。", "is-success");
         })
