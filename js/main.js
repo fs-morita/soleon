@@ -77,8 +77,14 @@
       noteButton.addEventListener("click", function () {
         setNoteDrop(!noteDrop.classList.contains("is-open"));
       });
-      noteDrop.addEventListener("mouseenter", function () { setNoteDrop(true); });
-      noteDrop.addEventListener("mouseleave", function () { setNoteDrop(false); });
+      // マウスを乗せて開くのは、上に横並びで出ている時だけ。指で触る時と、たたんだメニューの中では、押して開く
+      var wideNav = window.matchMedia("(min-width: 1041px)");
+      noteDrop.addEventListener("pointerenter", function (event) {
+        if (event.pointerType === "mouse" && wideNav.matches) setNoteDrop(true);
+      });
+      noteDrop.addEventListener("pointerleave", function (event) {
+        if (event.pointerType === "mouse" && wideNav.matches) setNoteDrop(false);
+      });
       noteDrop.addEventListener("focusout", function (event) {
         if (!noteDrop.contains(event.relatedTarget)) setNoteDrop(false);
       });
@@ -416,14 +422,14 @@
   function buildSpine() {
     if (!spineHost) return;
     var main = document.getElementById("main");
-    var about = document.getElementById("about");
-    var contact = document.getElementById("contact");
+    var about = document.querySelector("[data-spine-start]");
+    var contact = document.querySelector("[data-spine-end]");
     if (!main || !about || !contact) return;
 
     var scrollY = window.scrollY;
     var mainTop = main.getBoundingClientRect().top + scrollY;
     var top = about.getBoundingClientRect().top + scrollY;
-    var tail = contact.querySelector(".contact-copy") || contact;
+    var tail = contact.querySelector(".display") || contact;
     var bottom = tail.getBoundingClientRect().top + scrollY + 80;
     var height = Math.max(1, bottom - top);
     var width = main.clientWidth;
@@ -474,7 +480,7 @@
       marks.push({ group: group, at: y / height });
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll("main .sec-head, .contact .sec-name"), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll("main .sec-head, main .wh-word, main .subtop .display, .biz .display, .greet .display, .company .display, .contact .display"), function (el) {
       addMark(el, false);
     });
     Array.prototype.forEach.call(document.querySelectorAll(".service-item .service-kicker"), function (el) {
@@ -715,13 +721,33 @@
     if (type) status.classList.add(type);
   }
 
+  // 欄ごとに、足りない事をその場で知らせる
+  function checkField(field) {
+    var box = document.getElementById(field.id + "-e");
+    var name = field.previousElementSibling.firstChild.textContent;
+    var message = "";
+    if (!field.value.trim()) message = name + "を入れてください。";
+    else if (field.type === "email" && !field.checkValidity()) message = "メールアドレスの形を確かめてください。";
+    box.textContent = message;
+    box.hidden = !message;
+    field.setAttribute("aria-invalid", message ? "true" : "false");
+    return !message;
+  }
+
   if (contactForm) {
+    var contactFields = Array.prototype.slice.call(contactForm.querySelectorAll(".fd input, .fd textarea"));
+    contactFields.forEach(function (field) {
+      field.addEventListener("input", function () {
+        if (field.getAttribute("aria-invalid") === "true") checkField(field);
+      });
+    });
     contactForm.addEventListener("submit", function (event) {
       event.preventDefault();
-      if (!contactForm.reportValidity()) return;
+      var bad = contactFields.filter(function (field) { return !checkField(field); });
+      if (bad.length) { bad[0].focus(); return; }
 
       var submitButton = contactForm.querySelector("button[type='submit']");
-      var submitLabel = submitButton ? submitButton.querySelector("span") : null;
+      var submitLabel = submitButton;
       var formData = new FormData(contactForm);
       var email = formData.get("email");
       var endpoint = [
@@ -761,7 +787,9 @@
           if (!response.ok) throw new Error("Form submission failed");
           return response.json();
         })
-        .then(function () {
+        .then(function (result) {
+          // 送り先の側で断られた時も 200 で返るので、中身を見る
+          if (String(result.success) === "false") throw new Error(result.message);
           contactForm.reset();
           setFormStatus(contactForm, "送信しました。内容を確認のうえご連絡します。", "is-success");
         })
@@ -773,5 +801,27 @@
           if (submitLabel) submitLabel.textContent = "送信する";
         });
     });
+  }
+
+  /* ----------------------------------------------------------
+     よそから #contact などへ来た人の、止まる場所を合わせ直す
+     （字や絵が入ると上の長さが変わって、行き過ぎるため）
+     ---------------------------------------------------------- */
+  var landing = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (landing) {
+    var moved = false;
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (type) {
+      window.addEventListener(type, function () { moved = true; }, { once: true, passive: true });
+    });
+    // 開いてから3秒のあいだ、ページの長さが変わるたびに合わせ直す（自分で動かした人には何もしない）
+    var settle = function () {
+      if (!moved) landing.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+    if ("ResizeObserver" in window) {
+      var watcher = new ResizeObserver(settle);
+      watcher.observe(document.body);
+      window.setTimeout(function () { watcher.disconnect(); }, 3000);
+    }
+    window.addEventListener("load", settle);
   }
 })();
