@@ -140,18 +140,15 @@
 <h2 class="display" data-anim-lines><span class="line"><span>気になる作業を、</span></span><span class="line"><span>一つ教えてください。</span></span></h2>
 <p class="contact-desc" data-anim>「日報の集計に時間がかかる」の一行だけでもかまいません。内容を読んで、こちらからご連絡します。</p>
 <p class="tel" data-anim>お電話でも<a href="tel:09085338410">090-8533-8410</a></p></div>
-<form class="fm" novalidate data-contact-form data-contact-user="morita_daisuke" data-contact-cc-user="okamoto_hiroto" data-contact-domain="soleon" data-contact-tld="jp" data-anim>
-<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honey" aria-hidden="true">
-<input type="hidden" name="_subject" value="SOLEONサイトからお問い合わせ">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<div class="fd"><label for="f-company">会社名<em>必須</em></label><input id="f-company" name="company" type="text" autocomplete="organization" placeholder="例　山田製作所" required aria-describedby="f-company-e">
+<form class="fm" novalidate data-contact-form data-anim>
+<input type="text" name="website_url" tabindex="-1" autocomplete="off" class="honey" aria-hidden="true">
+<div class="fd"><label for="f-company">会社名<em>必須</em></label><input id="f-company" name="company" type="text" autocomplete="organization" placeholder="例　山田製作所" maxlength="200" required aria-describedby="f-company-e">
 <p class="fe" id="f-company-e" hidden></p></div>
-<div class="fd"><label for="f-name">お名前<em>必須</em></label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="例　山田 太郎" required aria-describedby="f-name-e">
+<div class="fd"><label for="f-name">お名前<em>必須</em></label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="例　山田 太郎" maxlength="100" required aria-describedby="f-name-e">
 <p class="fe" id="f-name-e" hidden></p></div>
-<div class="fd"><label for="f-email">メールアドレス<em>必須</em></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="例　yamada@example.co.jp" required aria-describedby="f-email-e">
+<div class="fd"><label for="f-email">メールアドレス<em>必須</em></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="例　yamada@example.co.jp" maxlength="200" required aria-describedby="f-email-e">
 <p class="fe" id="f-email-e" hidden></p></div>
-<div class="fd"><label for="message-t">ご相談の内容<em>必須</em></label><textarea id="message-t" name="message" rows="6" placeholder="例　日報を紙で集めて、毎日Excelに打ち直しています。" required aria-describedby="message-t-e"></textarea>
+<div class="fd"><label for="message-t">ご相談の内容<em>必須</em></label><textarea id="message-t" name="message" rows="6" maxlength="10000" placeholder="例　日報を紙で集めて、毎日Excelに打ち直しています。" required aria-describedby="message-t-e"></textarea>
 <p class="fe" id="message-t-e" hidden></p></div>
 <button type="submit" class="fs">送信する</button>
 <p class="fst" data-form-status role="status" aria-live="polite"></p></form></div>
